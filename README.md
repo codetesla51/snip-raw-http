@@ -6,7 +6,7 @@ Built using [raw-http](https://github.com/codetesla51/raw-http), a lightweight H
 
 ## Live Demo
 
-**[https://raw-http-codetesla517280-54ciyk8p.leapcell.dev/](https://raw-http-codetesla517280-54ciyk8p.leapcell.dev/)**
+**[https://snip-raw-http-codetesla517280-jpuhwx76.leapcell.dev/](https://snip-raw-http-codetesla517280-jpuhwx76.leapcell.dev/)**
 
 ## Features
 
@@ -14,7 +14,7 @@ Built using [raw-http](https://github.com/codetesla51/raw-http), a lightweight H
 - Click tracking for each shortened link
 - View recently created short links
 - Statistics on URL usage
-
+wtd
 ## Tech Stack
 
 - **Go** - Backend language
