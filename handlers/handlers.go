@@ -224,7 +224,7 @@ const indexHTML = `<!DOCTYPE html>
 <body class="bg-slate-50 min-h-screen">
     <!-- Header -->
     <header class="gradient-bg">
-        <div class="max-w-4xl mx-auto px-4 py-16 text-center">
+        <div class="max-w-4xl mx-auto px-4 py-8 sm:py-16 text-center">
             <div class="flex items-center justify-center gap-3 mb-6">
                 <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
@@ -241,14 +241,14 @@ const indexHTML = `<!DOCTYPE html>
                             class="w-full px-4 py-4 text-lg border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
                             placeholder="Paste your long URL here...">
                     </div>
-                    <div class="flex gap-3">
+                    <div class="flex flex-col sm:flex-row gap-3">
                         <div class="flex-1">
                             <input type="text" id="custom-code" name="custom_code" maxlength="10"
                                 class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"
                                 placeholder="Custom code (optional)">
                         </div>
                         <button type="submit" id="submit-btn"
-                            class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors flex items-center gap-2">
+                            class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
                             </svg>
@@ -274,18 +274,22 @@ const indexHTML = `<!DOCTYPE html>
                 
                 <!-- Error -->
                 <div id="error" class="hidden mt-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700"></div>
+                
+                <!-- Privacy Notice -->
+                <p class="mt-4 text-xs text-slate-500">Note: All shortened URLs are publicly displayed in the recent links section below.</p>
             </div>
         </div>
     </header>
 
     <!-- Recent URLs -->
-    <main class="max-w-4xl mx-auto px-4 py-12">
+    <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
         <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <h2 class="text-lg font-semibold text-slate-800">Recent Links</h2>
                 <div id="stats" hx-get="/api/stats" hx-trigger="load, urlCreated from:body" hx-swap="innerHTML" class="text-sm text-slate-500"></div>
             </div>
-            <table class="w-full">
+            <div class="overflow-x-auto">
+            <table class="w-full min-w-[500px]">
                 <thead class="bg-slate-50">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Short URL</th>
@@ -305,6 +309,7 @@ const indexHTML = `<!DOCTYPE html>
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </main>
 
