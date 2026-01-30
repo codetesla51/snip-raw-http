@@ -1,26 +1,27 @@
 # Snip - URL Shortener
 
-A fast and lightweight URL shortener built with **raw HTTP** in Go — no frameworks, just pure TCP socket handling.
+A simple URL shortener built with raw HTTP in Go — no frameworks, just pure TCP socket handling.
 
-## 🚀 Live Demo
+Built using [raw-http](https://github.com/codetesla51/raw-http), a lightweight HTTP server library that handles requests at the TCP level without relying on Go's `net/http` package.
+
+## Live Demo
 
 **[https://raw-http-codetesla517280-54ciyk8p.leapcell.dev/](https://raw-http-codetesla517280-54ciyk8p.leapcell.dev/)**
 
-## ✨ Features
+## Features
 
-- **Raw HTTP Implementation** - Built using [raw-http](https://github.com/codetesla51/raw-http), a custom HTTP server that handles requests at the TCP level
-- **URL Shortening** - Generate short, shareable links
-- **Click Tracking** - Track how many times each link is accessed
-- **Recent URLs** - View recently created short links
-- **Statistics** - Get insights on URL usage
+- URL shortening with custom short codes
+- Click tracking for each shortened link
+- View recently created short links
+- Statistics on URL usage
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Go** - Backend language
-- **Raw HTTP** - Custom HTTP server (no net/http)
-- **PostgreSQL** - Database for storing URLs
+- **[raw-http](https://github.com/codetesla51/raw-http)** - Custom HTTP server library
+- **PostgreSQL** - Database
 
-## 📡 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -31,13 +32,9 @@ A fast and lightweight URL shortener built with **raw HTTP** in Go — no framew
 | GET | `/api/recent` | Get recent URLs |
 | GET | `/:code` | Redirect to original URL |
 
-## 🏃 Running Locally
+## Running Locally
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/codetesla51/raw-http.git
-   cd raw-http
-   ```
+1. Clone the repository
 
 2. Set up environment variables:
    ```bash
@@ -55,7 +52,7 @@ A fast and lightweight URL shortener built with **raw HTTP** in Go — no framew
    go run main.go
    ```
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 ├── main.go          # Application entry point
@@ -66,10 +63,6 @@ A fast and lightweight URL shortener built with **raw HTTP** in Go — no framew
 └── pages/           # HTML templates
 ```
 
-## 🔗 Related
-
-- [raw-http](https://github.com/codetesla51/raw-http) - The raw HTTP server library powering this project
-
-## 📄 License
+## License
 
 MIT License
